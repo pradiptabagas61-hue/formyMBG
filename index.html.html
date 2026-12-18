@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Risma Sayang 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ffd6e0;
+      --pink-dark: #ff8fab;
+      --blue: #c2e7ff;
+      --blue-dark: #74c0fc;
+      --cream: #fffdf9;
+      --text: #4a4a5a;
+      --text-soft: #7b7b8f;
+      --shadow: 0 18px 40px rgba(149, 157, 165, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffe6ed 0%, #fffdf9 48%, #dff2ff 100%);
+      overflow-x: hidden;
+      padding: 20px 14px;
+      position: relative;
+    }
+
+    /* Dekorasi Latar Belakang Melayang */
+    .bg-deco {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .deco-item {
+      position: absolute;
+      opacity: 0.45;
+      animation: floatBg 8s ease-in-out infinite;
+    }
+    @keyframes floatBg {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(8deg); }
+    }
+
+    /* Kontrol Musik Mini di Pojok Kanan Atas */
+    .music-pill {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--pink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+    }
+    .music-pill.show { display: flex; }
+    .music-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--pink-dark);
+    }
+    .music-pill.playing .music-dot {
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
+
+    /* Kartu Utama Soft UI */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 253, 249, 0.95);
+      border-radius: 30px;
+      padding: 28px 22px 26px;
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      text-align: center;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Indikator Progres Titik */
+    .progress {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 99px;
+      background: #e9ecef;
+      transition: all 0.35s ease;
+    }
+    .dot.active {
+      width: 24px;
+      background: linear-gradient(90deg, var(--pink-dark), var(--blue-dark));
+    }
+    .dot.done {
+      background: var(--pink);
+    }
+
+    /* Kontainer Step */
+    .step {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      flex: 1;
+    }
+    .step.active {
+      display: flex;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    h1, h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.35rem; }
+
+    p {
+      font-size: 0.97rem;
+      line-height: 1.65;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .highlight-text {
+      color: #e06d8c;
+      font-weight: 700;
+    }
+
+    /* Gaya Tombol */
+    .btn {
+      font-family: 'Fredoka', sans-serif;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.95); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff9ebb 0%, #ffb6c9 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(255, 143, 171, 0.38);
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, #74c0fc 0%, #a5d8ff 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(116, 192, 252, 0.35);
+    }
+    .btn-soft {
+      background: #f1f5f9;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      padding: 10px 18px;
+    }
+    .btn-wa {
+      background: linear-gradient(135deg, #ff9ebb 0%, #74c0fc 100%);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(116, 192, 252, 0.32);
+      width: 100%;
+    }
+
+    /* Animasi Piringan Hitam */
+    .vinyl {
+      width: 130px;
+      height: 130px;
+      animation: spin 6s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl.spinning {
+      animation-play-state: running;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Area Tombol Step 2 */
+    .choice-area {
+      position: relative;
+      width: 100%;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    #btnNgambek {
+      position: relative;
+      transition: all 0.22s ease;
+    }
+
+    /* Arena Mini-Game Balon Step 3 */
+    .balloon-arena {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      background: linear-gradient(180deg, #f0f9ff 0%, #fff0f5 100%);
+      border-radius: 22px;
+      border: 2px dashed #d6e4f0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .balloon {
+      position: absolute;
+      width: 58px;
+      height: 70px;
+      border-radius: 50% 50% 48% 48%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: inset -6px -8px 14px rgba(0,0,0,0.08), 0 8px 14px rgba(0,0,0,0.08);
+      animation: bob 3s ease-in-out infinite;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      width: 2px;
+      height: 18px;
+      background: rgba(120, 120, 140, 0.35);
+      transform: translateX(-50%);
+    }
+    .balloon:hover { transform: scale(1.08); }
+    .balloon.popped {
+      transform: scale(1.5);
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .balloon-msg {
+      min-height: 26px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #e06d8c;
+      background: #fff0f5;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* Kartu Note Penyemangat Step 4 */
+    .note-box {
+      position: relative;
+      background: linear-gradient(180deg, #f3faff 0%, #ffffff 100%);
+      border: 2px solid var(--blue);
+      border-radius: 22px;
+      padding: 24px 18px 20px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(194, 231, 255, 0.35);
+    }
+    .tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 82px;
+      height: 22px;
+      background: rgba(255, 214, 224, 0.85);
+      border-radius: 4px;
+    }
+
+    /* Desain Tiket Step 5 */
+    .ticket {
+      width: 100%;
+      background: linear-gradient(135deg, #fff0f5 0%, #eef8ff 100%);
+      border: 2px solid var(--pink);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: left;
+      position: relative;
+      box-shadow: 0 10px 24px rgba(255, 214, 224, 0.35);
+    }
+    .ticket-header {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      color: #e06d8c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #f0c2d0;
+      margin-bottom: 10px;
+    }
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin: 6px 0;
+      color: var(--text);
+    }
+    .ticket-row span:first-child { color: var(--text-soft); font-weight: 600; }
+    .ticket-row span:last-child { font-weight: 700; text-align: right; max-width: 62%; }
+
+    /* Kue Bento Step 6 */
+    .cake-stage {
+      width: 100%;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .hidden { display: none !important; }
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 0.7s infinite alternate;
+    }
+    @keyframes flicker {
+      from { transform: scale(1) rotate(-2deg); }
+      to { transform: scale(1.12) rotate(3deg); }
+    }
+
+    /* Efek Konfeti */
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      z-index: 100;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(720deg); opacity: 0.2; }
+    }
+
+    .footer-hint {
+      margin-top: 14px;
+      font-size: 0.76rem;
+      color: #a0a0b2;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio Latar (Still With You - Jungkook) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="still-with-you.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Tombol Kontrol Musik Mini -->
+  <div class="music-pill" id="musicPill" onclick="toggleMusic()">
+    <span class="music-dot"></span>
+    <span id="musicLabel">Still With You - JK</span>
+  </div>
+
+  <!-- Dekorasi Latar Belakang Pastel -->
+  <div class="bg-deco">
+    <div class="deco-item" style="top:8%; left:8%; font-size:22px; animation-delay:0s;">☁️</div>
+    <div class="deco-item" style="top:18%; right:10%; font-size:18px; animation-delay:1.5s;">✨</div>
+    <div class="deco-item" style="bottom:14%; left:12%; font-size:18px; animation-delay:2.2s;">💗</div>
+    <div class="deco-item" style="bottom:20%; right:8%; font-size:24px; animation-delay:0.8s;">☁️</div>
+    <div class="deco-item" style="top:52%; left:5%; font-size:15px; animation-delay:3s;">⭐</div>
+    <div class="deco-item" style="top:45%; right:6%; font-size:16px; animation-delay:2.7s;">🩵</div>
+  </div>
+
+  <main class="card">
+    <div class="progress" id="progressDots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <!-- STEP 1: Wajib Nyalain Lagu -->
+    <section class="step active" id="step-1">
+      <svg class="vinyl" id="vinylDisc" viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="56" fill="#4A4A5A"/>
+        <circle cx="60" cy="60" r="46" stroke="#636378" stroke-width="1.5"/>
+        <circle cx="60" cy="60" r="36" stroke="#636378" stroke-width="1.5"/>
+        <circle cx="60" cy="60" r="26" fill="#FFD6E0"/>
+        <circle cx="60" cy="60" r="10" fill="#FFFDF9"/>
+        <path d="M55 42C55 39 60 39 60 42C60 39 65 39 65 42C65 46 60 49 60 49C60 49 55 46 55 42Z" fill="#74C0FC"/>
+      </svg>
+      <h1>Hai Risma, Sayang...</h1>
+      <p>Sebelum buka paket kecil ini, <span class="highlight-text">wajib nyalain lagunya dulu ya</span> biar makin kerasa suasananya. Udah siap?</p>
+      <button class="btn btn-primary" onclick="startWithMusic()">🎵 Nyalain Lagu & Mulai</button>
+    </section>
+
+    <!-- STEP 2: Permintaan Maaf Manis -->
+    <section class="step" id="step-2">
+      <!-- Stiker SVG Kucing Pastel Imut -->
+      <svg width="118" height="106" viewBox="0 0 120 110" fill="none">
+        <ellipse cx="60" cy="66" rx="40" ry="34" fill="#FFF5F7" stroke="#E8B4C2" stroke-width="2.5"/>
+        <path d="M28 45L22 22L44 35" fill="#FFF5F7" stroke="#E8B4C2" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M92 45L98 22L76 35" fill="#FFF5F7" stroke="#E8B4C2" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M29 40L26 28L38 35" fill="#FFD6E0"/>
+        <path d="M91 40L94 28L82 35" fill="#FFD6E0"/>
+        <circle cx="44" cy="62" r="4" fill="#4A4A5A"/>
+        <circle cx="76" cy="62" r="4" fill="#4A4A5A"/>
+        <ellipse cx="36" cy="70" rx="6" ry="3.5" fill="#FFC2D4" opacity="0.8"/>
+        <ellipse cx="84" cy="70" rx="6" ry="3.5" fill="#FFC2D4" opacity="0.8"/>
+        <path d="M55 68Q60 72 65 68" stroke="#4A4A5A" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M60 88C60 88 49 81 49 75C49 71.5 53.5 70 56 73L60 77L64 73C66.5 70 71 71.5 71 75C71 81 60 88 60 88Z" fill="#FF9EBB"/>
+      </svg>
+      <h2>Maafin Aku Ya, Sayang</h2>
+      <p>Sayang, maaf banget ya untuk tadi pagi aku belum bisa nemenin kamu nonton bioskop. Aku ngerti banget kalau kamu sempat badmood dan kecewa. Makasih banyak ya udah mau sabar dan nggak lama-lama ngambeknya sama aku.</p>
+      <div class="choice-area" id="choiceArea">
+        <button class="btn btn-primary" onclick="goToStep(3)">Iya Sayang, dimaafin 💕</button>
+        <button class="btn btn-soft" id="btnNgambek" onmouseover="dodgeButton()" onclick="dodgeButton()">Masih ngambek dikit</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Mini-Game Pecahin Balon -->
+    <section class="step" id="step-3">
+      <h2>Buang Badmood Dulu Yuk!</h2>
+      <p>Pecahin 5 balon ini ya, Sayang (<span id="balloonCount">0</span>/5)</p>
+      <div class="balloon-arena" id="balloonArena">
+        <div class="balloon" style="background:#ffb6c9; left:10%; top:24%; animation-delay:0s;" onclick="popBalloon(this, 0)">💗</div>
+        <div class="balloon" style="background:#a5d8ff; left:32%; top:46%; animation-delay:0.6s;" onclick="popBalloon(this, 1)">🩵</div>
+        <div class="balloon" style="background:#ffffff; border:2px solid #ffd6e0; left:52%; top:18%; animation-delay:1.1s;" onclick="popBalloon(this, 2)">✨</div>
+        <div class="balloon" style="background:#ffc9d9; left:72%; top:42%; animation-delay:0.3s;" onclick="popBalloon(this, 3)">🌸</div>
+        <div class="balloon" style="background:#c2e7ff; left:22%; top:64%; animation-delay:1.4s;" onclick="popBalloon(this, 4)">🍿</div>
+      </div>
+      <div class="balloon-msg" id="balloonMsg">Klik balonnya satu-satu yaa!</div>
+      <button class="btn btn-blue hidden" id="btnAfterBalloon" onclick="goToStep(4)">Lanjut, Sayang ➜</button>
+    </section>
+
+    <!-- STEP 4: Kata-Kata Penyemangat -->
+    <section class="step" id="step-4">
+      <h2>Buat Kamu yang Hebat ✨</h2>
+      <div class="note-box">
+        <div class="tape"></div>
+        <p style="color:#4a4a5a;">
+          Oh iya Risma Sayang, aku cuma mau ingetin: <span class="highlight-text">tetap semangat ya</span> jalani hari-hari kamu! Jangan terlalu capek, jangan lupa makan, dan jangan lupa istirahat. Kamu udah hebat banget sejauh ini. Apa pun yang terjadi, aku selalu bangga dan selalu ada buat kamu. Semangat terus ya, Sayangku! ✨
+        </p>
+      </div>
+      <button class="btn btn-primary" onclick="goToStep(5)">Makasih Sayang, Lanjut ➜</button>
+    </section>
+
+    <!-- STEP 5: Tiket Nonton & Quality Time (Minggu Depan) -->
+    <section class="step" id="step-5">
+      <h2>Janji Minggu Depan 🎟️</h2>
+      <div class="ticket">
+        <div class="ticket-header">
+          <span>Movie & Quality Time Pass</span>
+          <span>🎀</span>
+        </div>
+        <div class="ticket-row"><span>Untuk</span><span>Risma Sayang</span></div>
+        <div class="ticket-row"><span>Jadwal</span><span>Minggu Depan</span></div>
+        <div class="ticket-row"><span>Bonus</span><span>Bebas pilih film + ngobrol santai + quality time</span></div>
+      </div>
+      <p>Sebagai gantinya tadi pagi, minggu depan kita nonton film bareng plus quality time yang lebih lama ya, Sayang. Biar waktu kita lebih santai dan jauh lebih berkesan daripada hari ini. Aku janji nggak bakal ngecewain lagi.</p>
+      <button class="btn btn-blue" onclick="claimTicket()">Klaim Janji Minggu Depan 🎟️</button>
+    </section>
+
+    <!-- STEP 6: Hadiah Kue Bento Estetik -->
+    <section class="step" id="step-6">
+      <h2 id="cakeTitle">Titipan Kecil Buat Kamu</h2>
+
+      <div class="cake-stage">
+        <!-- SVG Kotak Kado Tertutup -->
+        <svg id="boxClosed" width="135" height="118" viewBox="0 0 140 120" fill="none" style="cursor:pointer;" onclick="openCakeBox()">
+          <rect x="20" y="45" width="100" height="58" rx="14" fill="#FFFDF9" stroke="#FFD6E0" stroke-width="3"/>
+          <rect x="14" y="32" width="112" height="22" rx="10" fill="#FFE6ED" stroke="#FFB6C9" stroke-width="2.5"/>
+          <rect x="62" y="32" width="16" height="71" fill="#C2E7FF"/>
+          <path d="M70 32C62 18 45 20 52 32C58 32 70 32 70 32Z" fill="#74C0FC"/>
+          <path d="M70 32C78 18 95 20 88 32C82 32 70 32 70 32Z" fill="#74C0FC"/>
+        </svg>
+
+        <!-- SVG Kue Bento Mini Korea Terbuka -->
+        <svg id="cakeOpen" class="hidden" width="150" height="135" viewBox="0 0 150 135" fill="none">
+          <rect x="15" y="92" width="120" height="26" rx="12" fill="#FFFDF9" stroke="#C2E7FF" stroke-width="3"/>
+          <ellipse cx="75" cy="90" rx="46" ry="18" fill="#FFE6ED"/>
+          <rect x="29" y="56" width="92" height="34" fill="#FFE6ED"/>
+          <ellipse cx="75" cy="56" rx="46" ry="18" fill="#FFFDF9" stroke="#FFD6E0" stroke-width="2.5"/>
+          <path d="M75 63C75 63 66 57.5 66 53C66 50 69.5 48.5 72 51L75 54L78 51C80.5 48.5 84 50 84 53C84 57.5 75 63 75 63Z" fill="#74C0FC"/>
+          <rect x="72" y="30" width="6" height="16" rx="3" fill="#FF9EBB"/>
+          <path class="flame" d="M75 18C79 23 78 29 75 29C72 29 71 23 75 18Z" fill="#FFD43B"/>
+        </svg>
+      </div>
+
+      <p id="cakeText">
+        Oh iya Sayang, terakhir... aku ada titipan kecil aja buat kamu. Cuma kue bento simpel kok, bukan hadiah besar atau gimana. Semoga cukup buat nemenin waktu santai kamu dan sedikit balikin mood kamu hari ini ya. Jangan berekspektasi terlalu tinggi, tapi semoga kamu suka. I love you, Sayang 💗
+      </p>
+
+      <button class="btn btn-primary" id="btnOpenCake" onclick="openCakeBox()">Buka Kotak Kuenya 🍰</button>
+
+      <div class="hidden" id="finalActions" style="width:100%; display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+        <button class="btn btn-wa" onclick="replyWhatsApp()">Balas Pesan / Peluk di WA 💌</button>
+        <button class="btn btn-soft" onclick="restartAll()">Ulang dari Awal ↺</button>
+      </div>
+    </section>
+
+    <div class="footer-hint">Made with love for Risma 🩵💗</div>
+  </main>
+
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const musicPill = document.getElementById('musicPill');
+    const musicLabel = document.getElementById('musicLabel');
+    const vinylDisc = document.getElementById('vinylDisc');
+
+    function startWithMusic() {
+      bgMusic.play().then(() => {
+        vinylDisc.classList.add('spinning');
+        musicPill.classList.add('show', 'playing');
+        musicLabel.textContent = 'Still With You - JK';
+      }).catch(() => {
+        musicPill.classList.add('show');
+        musicLabel.textContent = 'Still With You - JK';
+      });
+      goToStep(2);
+    }
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+          musicPill.classList.add('playing');
+          musicLabel.textContent = 'Still With You - JK';
+        }).catch(() => {});
+      } else {
+        bgMusic.pause();
+        musicPill.classList.remove('playing');
+        musicLabel.textContent = 'Lagu Dijeda';
+      }
+    }
+
+    function goToStep(stepNum) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById('step-' + stepNum).classList.add('active');
+
+      const dots = document.querySelectorAll('.dot');
+      dots.forEach((d, idx) => {
+        d.classList.remove('active', 'done');
+        if (idx + 1 < stepNum) d.classList.add('done');
+        if (idx + 1 === stepNum) d.classList.add('active');
+      });
+    }
+
+    // Step 2: Tombol Kabur Lucu
+    const dodgeTexts = ['Yah jangan dong 😢', 'Masa tega sih', 'Maafin yaa 🥺', 'Coba klik yang pink 💕'];
+    let dodgeIndex = 0;
+    function dodgeButton() {
+      const btn = document.getElementById('btnNgambek');
+      const randX = Math.floor(Math.random() * 140) - 70;
+      const randY = Math.floor(Math.random() * 44) - 10;
+      btn.style.transform = `translate(${randX}px, ${randY}px)`;
+      btn.textContent = dodgeTexts[dodgeIndex % dodgeTexts.length];
+      dodgeIndex++;
+    }
+
+    // Step 3: Mini-Game Pecahin Balon
+    const balloonMessages = [
+      'Sayang kamu lucu banget! 💕',
+      'Senyum manisnya jangan hilang ya 😊',
+      'Makasih udah jadi pacar terbaik 🩵',
+      'Aku sayang banget sama kamu 💗',
+      'Nanti aku yang traktir popcorn! 🍿'
+    ];
+    let poppedCount = 0;
+    function popBalloon(el, idx) {
+      if (el.classList.contains('popped')) return;
+      el.classList.add('popped');
+      poppedCount++;
+      document.getElementById('balloonCount').textContent = poppedCount;
+      document.getElementById('balloonMsg').textContent = balloonMessages[idx];
+      launchConfetti(14);
+      if (poppedCount === 5) {
+        document.getElementById('btnAfterBalloon').classList.remove('hidden');
+        launchConfetti(30);
+      }
+    }
+
+    // Step 5: Klaim Tiket
+    function claimTicket() {
+      launchConfetti(40);
+      setTimeout(() => goToStep(6), 650);
+    }
+
+    // Step 6: Buka Kotak Kue Bento
+    function openCakeBox() {
+      document.getElementById('boxClosed').classList.add('hidden');
+      document.getElementById('cakeOpen').classList.remove('hidden');
+      document.getElementById('btnOpenCake').classList.add('hidden');
+      document.getElementById('finalActions').classList.remove('hidden');
+      document.getElementById('cakeTitle').textContent = 'Tadaa! Kue Bento Buat Kamu 🍰';
+      document.getElementById('cakeText').textContent = 'Semoga suka ya, Risma. Mood-nya balik 100% yaa! Jangan lupa makan kue kecilnya sambil santai. 💗';
+      launchConfetti(45);
+    }
+
+    // Buka WhatsApp
+    function replyWhatsApp() {
+      window.open('https://' + 'wa.me/6283159396977?text=' + encodeURIComponent('Halo Sayang, aku udah buka web lucunya! Makasih banyak ya udah minta maaf & bikin mood aku naik lagi. Janji minggu depan kita nonton bareng dan quality time ya! Love you 💗'), '_blank');
+    }
+
+    // Ulang dari Awal
+    function restartAll() {
+      poppedCount = 0;
+      document.getElementById('balloonCount').textContent = '0';
+      document.getElementById('balloonMsg').textContent = 'Klik balonnya satu-satu yaa!';
+      document.getElementById('btnAfterBalloon').classList.add('hidden');
+      document.querySelectorAll('.balloon').forEach(b => b.classList.remove('popped'));
+
+      document.getElementById('boxClosed').classList.remove('hidden');
+      document.getElementById('cakeOpen').classList.add('hidden');
+      document.getElementById('btnOpenCake').classList.remove('hidden');
+      document.getElementById('finalActions').classList.add('hidden');
+      document.getElementById('cakeTitle').textContent = 'Titipan Kecil Buat Kamu';
+      document.getElementById('cakeText').textContent = 'Oh iya Sayang, terakhir... aku ada titipan kecil aja buat kamu. Cuma kue bento simpel kok, bukan hadiah besar atau gimana. Semoga cukup buat nemenin waktu santai kamu dan sedikit balikin mood kamu hari ini ya. Jangan berekspektasi terlalu tinggi, tapi semoga kamu suka. I love you, Sayang 💗';
+
+      const btnNgambek = document.getElementById('btnNgambek');
+      btnNgambek.style.transform = 'translate(0, 0)';
+      btnNgambek.textContent = 'Masih ngambek dikit';
+      dodgeIndex = 0;
+
+      goToStep(1);
+    }
+
+    // Efek Konfeti Pastel
+    function launchConfetti(count) {
+      const colors = ['#ffb6c9', '#ffd6e0', '#a5d8ff', '#74c0fc', '#ffe066'];
+      for (let i = 0; i < count; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        c.style.opacity = Math.random() * 0.6 + 0.4;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4200);
+      }
+    }
+  </script>
+</body>
+</html>
